@@ -275,15 +275,6 @@
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
 
-     try {
-      const locRes = await fetch("https://ipapi.co");
-      const loc = await locRes.json();
-      data.location = `${loc.city}, ${loc.region}, ${loc.country_name}`;
-      data.ip = loc.ip;
-    } catch (err) {
-      data.location = "Unavailable";
-    }
-    // --------------------------------------------------------
     try {
       const workerUrl = "https://" + "ather-4a57.ntify.workers.dev";
       const response = await fetch(workerUrl, {
