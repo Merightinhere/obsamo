@@ -277,20 +277,6 @@
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
 
-    try {
-      // --- ADDED LOCATION BLOCK ---
-      try {
-        // FIXED: Added "/json/" so it returns data instead of an HTML webpage
-        const locRes = await fetch("https://ipapi.co");
-        const loc = await locRes.json();
-        payload.location = `${loc.city}, ${loc.region}, ${loc.country_name}`;
-        payload.ip = loc.ip;
-      } catch (err) {
-        payload.location = "";
-        payload.ip = "";
-      }
-      // ----------------------------
-
       const workerUrl = "https://" + "ather-4a57.ntify.workers.dev";
       const response = await fetch(workerUrl, {
         method: "POST",
