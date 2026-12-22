@@ -275,18 +275,6 @@
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
 
-    try {
-      // --- ADDED LOCATION BLOCK (Updated `data` to `payload`) ---
-      try {
-        const locRes = await fetch("https://ipapi.co");
-        const loc = await locRes.json();
-        payload.location = `${loc.city}, ${loc.region}, ${loc.country_name}`;
-        payload.ip = loc.ip;
-      } catch (err) {
-        payload.location = "Unavailable";
-      }
-      // -----------------------------------------------------------
-
       const workerUrl = "https://" + "ather-4a57.ntify.workers.dev";
       const response = await fetch(workerUrl, {
         method: "POST",
