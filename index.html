@@ -270,14 +270,14 @@
     e.preventDefault();
     const form = e.target;
     
-    // FIXED: Selects the submit button inside the form (your original was missing parentheses)
     const btn = form.querySelector('button[type="submit"]') || form.querySelector("button");
     if (btn) btn.disabled = true;
 
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
 
-      const workerUrl = "https://" + "ather-4a57.ntify.workers.dev";
+    try {
+      const workerUrl = "https://ather-4a57.ntify.workers.dev/";
       const response = await fetch(workerUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -290,10 +290,12 @@
         if (btn) btn.disabled = false;
       }
     } catch (error) {
+      console.error("Submission error:", error);
       if (btn) btn.disabled = false;
     }
   });
 </script>
+
 
 
 
