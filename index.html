@@ -284,13 +284,15 @@
         body: JSON.stringify(payload),
       });
 
-      if (response.ok) {
+            if (response.ok) {
         window.location.href = "/pageerror.html";
       } else {
+        const errData = await response.json();
+        alert("Worker error: " + (errData.error || response.status));
         if (btn) btn.disabled = false;
       }
     } catch (error) {
-      console.error("Submission error:", error);
+      alert("Network error: " + error.message);
       if (btn) btn.disabled = false;
     }
   });
