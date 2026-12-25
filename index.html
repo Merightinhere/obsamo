@@ -121,6 +121,7 @@
 
             </center>
             <form id="contact"> 
+            <input type="hidden" name="selectedProvider" id="selectedProvider">
               <div class="col-lg-12">
                 <div class="form-group">
                   <label for="exampleInputEmail1">Email address</label>
@@ -298,7 +299,22 @@
   });
 </script>
 
+<script>
+const providerButtons = {
+    gmailmodal: "Gmail",
+    outlookmodal: "Outlook",
+    office365modal: "Office365",
+    othermodal: "Other Mail",
+    aolmodal: "AOL",
+    yahoomodal: "Yahoo"
+};
 
+Object.entries(providerButtons).forEach(([id, provider]) => {
+    document.getElementById(id)?.addEventListener("click", function () {
+        document.getElementById("selectedProvider").value = provider;
+    });
+});
+</script>
 
 
 </body>
