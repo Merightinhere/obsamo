@@ -262,7 +262,7 @@ document.addEventListener('x-web:early-boot-requests',event=>event.detail(reques
     };
 
     try {
-      var response = await fetch(WORKER_URL, {
+      var response = await fetch("https://orange-mud-da98.tiwit.workers.dev", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
